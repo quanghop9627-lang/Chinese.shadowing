@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14213d">
+  <title>Chinese Shadowing</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">中文 <span>Chinese Shadowing</span></div>
+  <p>Luyện nghe · Hiểu câu · Nhại theo</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Video YouTube</h2>
+    <div class="input-row">
+      <input id="youtubeUrl" type="url" placeholder="Dán link YouTube vào đây">
+      <button id="loadVideo">Mở video</button>
+    </div>
+    <div id="playerWrap"><div id="playerPlaceholder">Video YouTube sẽ xuất hiện ở đây</div><div id="player"></div></div>
+    <div class="controls">
+      <label>Tốc độ
+        <select id="speed">
+          <option value="0.5">0.5x</option>
+          <option value="0.75" selected>0.75x</option>
+          <option value="1">1x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+      </label>
+      <button id="repeatBtn" class="secondary">Lặp câu: TẮT</button>
+    </div>
+    <p class="hint">Mẹo: mở video trên YouTube trước để kiểm tra video cho phép nhúng. Một số video bị chủ kênh chặn nhúng sẽ không phát được ở đây.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Phụ đề học tập</h2>
+    <p class="hint">Mỗi dòng theo định dạng: <code>giây_bắt_đầu|giây_kết_thúc|中文|pinyin|nghĩa tiếng Việt</code></p>
+    <textarea id="subtitleInput" rows="7" spellcheck="false" placeholder="12|15|你在做什么？|Nǐ zài zuò shénme?|Bạn đang làm gì?&#10;16|19|我在学习中文。|Wǒ zài xuéxí Zhōngwén.|Tôi đang học tiếng Trung."></textarea>
+    <div class="input-row">
+      <button id="loadSubtitles">Tải phụ đề</button>
+      <button id="sampleBtn" class="secondary">Nạp ví dụ</button>
+    </div>
+    <div id="subtitleStatus" class="hint" aria-live="polite"></div>
+  </section>
+
+  <section class="panel current">
+    <h2>3. Luyện từng câu</h2>
+    <div id="currentChinese" class="chinese">Chọn một câu bên dưới</div>
+    <div id="currentPinyin" class="pinyin"></div>
+    <div id="currentMeaning" class="meaning"></div>
+    <div class="input-row">
+      <button id="playCurrent">▶ Nghe câu</button>
+      <button id="saveCurrent" class="secondary">☆ Lưu từ/câu</button>
+    </div>
+    <p class="hint">Chọn câu trong danh sách để nhảy đến đúng vị trí video. Nhấn “Nghe câu” để phát từ đầu câu.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><h2>4. Danh sách câu</h2><span id="sentenceCount" class="hint">0 câu</span></div>
+    <div id="sentenceList" class="sentence-list"><p class="hint">Chưa có phụ đề. Hãy nạp ví dụ hoặc dán nội dung của bạn.</p></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><h2>5. Kho đã lưu</h2><button id="clearSaved" class="text-btn">Xóa tất cả</button></div>
+    <div id="savedList" class="saved-list"><p class="hint">Các câu bạn lưu sẽ xuất hiện ở đây.</p></div>
+  </section>
+</main>
+<footer>Chinese Shadowing · Dữ liệu học tập lưu trên thiết bị này</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="app.js"></script>
+</body>
+</html>
